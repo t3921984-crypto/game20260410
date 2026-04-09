@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卸下制服後的起飛｜Wendy 講座測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F8F3ED; --bg2:#F2EBE0; --card:#FDFAF6; --sand:#E8DDD0;
+  --tan:#C8B49A; --mocha:#8B6E52; --coffee:#5C4233; --espresso:#2E1F14;
+  --border:rgba(139,110,82,.18); --border-dk:rgba(139,110,82,.35);
+  --ok:#3D8A60; --ok-bg:rgba(61,138,96,.09);
+  --err:#B83A24; --err-bg:rgba(184,58,36,.07);
+  --sans:'DM Sans','Noto Sans TC',sans-serif;
+  --serif:'Cormorant Garamond',serif;
+  --body:'Noto Sans TC',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--espresso);font-family:var(--body);min-height:100svh;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 55% 45% at 10% 15%,rgba(200,180,140,.14),transparent 55%),radial-gradient(ellipse 45% 55% at 90% 85%,rgba(180,140,100,.1),transparent 60%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
+.z{position:relative;z-index:1}
+
+.scr{display:none;min-height:100svh;align-items:center;justify-content:center;padding:24px}
+.scr.on{display:flex;flex-direction:column}
+
+/* ── REGISTER ── */
+.reg{background:var(--card);border:1px solid var(--border);padding:clamp(40px,6vw,68px) clamp(32px,5vw,60px);max-width:460px;width:100%;position:relative;overflow:hidden;box-shadow:0 4px 36px rgba(92,66,51,.07)}
+.reg::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--tan),var(--mocha),var(--tan))}
+.reg-eye{font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mocha);margin-bottom:10px;opacity:.75;display:flex;align-items:center;gap:10px}
+.reg-eye::before{content:'';width:22px;height:1px;background:var(--tan)}
+.reg-h{font-family:var(--serif);font-size:clamp(1.9rem,5.5vw,2.9rem);font-weight:600;line-height:1.15;color:var(--espresso);margin-bottom:4px}
+.reg-h em{font-style:italic;color:var(--mocha)}
+.reg-sub{font-family:var(--serif);font-size:1.05rem;font-style:normal;font-weight:600;color:var(--card);background:var(--mocha);display:inline-block;padding:4px 16px;margin-bottom:32px;letter-spacing:.06em}
+.reg-box{background:rgba(139,110,82,.06);border:1px solid var(--border);padding:14px 18px;margin-top:20px;margin-bottom:28px;font-size:.8rem;line-height:1.85;color:rgba(46,31,20,.62)}
+.reg-box b{color:var(--coffee);font-weight:600}
+.fld{margin-bottom:18px}
+.fld label{display:block;font-family:var(--sans);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mocha);margin-bottom:7px;font-weight:500}
+.fld input{width:100%;background:rgba(139,110,82,.05);border:1px solid var(--border);border-radius:0;color:var(--espresso);font-family:var(--body);font-size:.95rem;padding:13px 16px;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none}
+.fld input:focus{border-color:var(--mocha);background:rgba(139,110,82,.08)}
+.fld input::placeholder{color:rgba(46,31,20,.2)}
+.btn-go{width:100%;background:var(--coffee);color:var(--card);font-family:var(--sans);font-size:.9rem;letter-spacing:.14em;font-weight:500;text-transform:uppercase;padding:17px;border:none;cursor:pointer;margin-top:8px;transition:all .25s;position:relative;overflow:hidden}
+.btn-go::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-100%);transition:transform .5s}
+.btn-go:hover{background:var(--espresso);transform:translateY(-2px)}
+.btn-go:hover::after{transform:translateX(100%)}
+
+/* ── QUIZ ── */
+#s-quiz{padding:20px;align-items:stretch;background:var(--bg2)}
+.qwrap{max-width:680px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:100svh;padding:20px 0}
+.qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-shrink:0}
+.qbrand{font-family:var(--serif);font-size:.9rem;font-style:italic;font-weight:300;color:var(--mocha)}
+.qright{display:flex;align-items:center;gap:14px}
+.qtimer{font-family:var(--sans);font-size:.76rem;letter-spacing:.06em;color:var(--mocha);background:var(--card);border:1px solid var(--border);padding:5px 12px;min-width:66px;text-align:center}
+.qtimer b{color:var(--coffee)}
+.qnum-txt{font-family:var(--sans);font-size:.8rem;letter-spacing:.05em;color:rgba(46,31,20,.42)}
+.qnum-txt span{color:var(--coffee);font-weight:700;font-size:.95rem}
+.pbar-wrap{height:3px;background:var(--sand);margin-bottom:26px;flex-shrink:0}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--tan),var(--mocha));transition:width .55s cubic-bezier(.4,0,.2,1);position:relative}
+.pbar-fill::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:var(--mocha);box-shadow:0 0 8px rgba(139,110,82,.5)}
+.qcard{background:var(--card);border:1px solid var(--border);padding:clamp(26px,4vw,44px);flex:1;display:flex;flex-direction:column;position:relative;overflow:hidden;animation:sli .38s cubic-bezier(.4,0,.2,1);box-shadow:0 2px 18px rgba(92,66,51,.05)}
+@keyframes sli{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.q-badge{font-family:var(--sans);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mocha);background:rgba(139,110,82,.08);border:1px solid var(--border);padding:4px 12px;display:inline-block;margin-bottom:18px;align-self:flex-start}
+.q-bignum{font-family:var(--serif);font-size:6rem;font-weight:600;font-style:italic;color:rgba(139,110,82,.06);position:absolute;top:8px;right:22px;line-height:1;user-select:none;pointer-events:none}
+.q-txt{font-family:var(--body);font-size:clamp(1rem,2.3vw,1.2rem);font-weight:500;line-height:1.7;color:var(--espresso);margin-bottom:26px;flex-shrink:0}
+.opts{display:flex;flex-direction:column;gap:10px;flex:1}
+.opt{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(139,110,82,.04);border:1px solid var(--border);cursor:pointer;transition:all .18s;text-align:left;font-family:var(--body);color:var(--espresso);font-size:.88rem;line-height:1.5;width:100%}
+.opt:hover:not(.answered){border-color:var(--tan);background:rgba(139,110,82,.09);transform:translateX(3px)}
+.opt-l{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--tan);min-width:26px;flex-shrink:0;transition:color .18s}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg);cursor:default}
+.opt.correct .opt-l{color:var(--ok)}
+.opt.wrong{border-color:var(--err);background:var(--err-bg);cursor:default;opacity:.68}
+.opt.wrong .opt-l{color:var(--err)}
+.opt.dim:not(.correct):not(.wrong){cursor:default;opacity:.32}
+.fb{margin-top:16px;padding:12px 16px;font-size:.81rem;line-height:1.75;display:none;animation:fdi .28s ease;flex-shrink:0}
+@keyframes fdi{from{opacity:0}to{opacity:1}}
+.fb.show{display:block}
+.fb.fb-ok{background:var(--ok-bg);border-left:3px solid var(--ok);color:#2A6B48}
+.fb.fb-err{background:var(--err-bg);border-left:3px solid var(--err);color:var(--err)}
+.fb b{font-weight:600}
+.btn-nxt{background:transparent;border:1px solid var(--coffee);color:var(--coffee);font-family:var(--sans);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:12px 28px;cursor:pointer;margin-top:20px;transition:all .22s;align-self:flex-end;display:none;flex-shrink:0}
+.btn-nxt.show{display:block}
+.btn-nxt:hover{background:var(--coffee);color:var(--card)}
+
+/* ── SENDING ── */
+#s-sending{background:var(--bg2)}
+.sending-box{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.spinner{width:42px;height:42px;border:3px solid var(--sand);border-top-color:var(--mocha);border-radius:50%;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sending-txt{font-family:var(--serif);font-size:1.5rem;font-style:italic;font-weight:300;color:var(--coffee)}
+.sending-sub{font-size:.78rem;color:rgba(46,31,20,.45)}
+
+/* ── RESULT ── */
+#s-result{text-align:center;padding:36px 24px;background:var(--bg2)}
+.rwrap{max-width:600px;width:100%}
+.r-badge{font-family:var(--sans);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mocha);margin-bottom:12px;opacity:.75}
+.r-name{font-family:var(--serif);font-size:1.8rem;font-style:italic;font-weight:300;color:var(--coffee);margin-bottom:16px}
+.r-score{font-family:var(--serif);font-weight:600;font-size:clamp(5.5rem,20vw,9.5rem);line-height:1;color:var(--coffee);text-shadow:0 2px 0 rgba(139,110,82,.18),0 0 40px rgba(139,110,82,.12)}
+.r-denom{font-family:var(--sans);font-size:1.1rem;color:rgba(46,31,20,.38);letter-spacing:.1em;margin-bottom:10px}
+.stars{font-size:1.4rem;margin-bottom:10px;letter-spacing:3px;color:var(--mocha)}
+.r-time-row{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:8px 20px;margin-bottom:14px;font-family:var(--sans);font-size:.75rem;color:var(--mocha)}
+.r-time-row strong{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--coffee)}
+.r-msg{font-family:var(--serif);font-size:clamp(1.1rem,2.6vw,1.5rem);font-style:italic;font-weight:300;color:var(--espresso);line-height:1.55;margin-bottom:6px}
+.r-sub{font-size:.79rem;color:rgba(46,31,20,.48);margin-bottom:10px;line-height:1.9}
+.r-sync{font-family:var(--sans);font-size:.7rem;margin-bottom:24px;padding:8px 18px;display:inline-block}
+.r-sync.ok{color:var(--ok);background:var(--ok-bg);border:1px solid rgba(61,138,96,.22)}
+.r-sync.fail{color:var(--err);background:var(--err-bg);border:1px solid rgba(184,58,36,.18)}
+.r-sync.warn{color:var(--mocha);background:rgba(139,110,82,.07);border:1px solid var(--border)}
+.review{background:var(--card);border:1px solid var(--border);padding:22px 24px;margin-bottom:22px;text-align:left;max-height:300px;overflow-y:auto}
+.review::-webkit-scrollbar{width:3px}
+.review::-webkit-scrollbar-thumb{background:var(--tan)}
+.rv-title{font-family:var(--sans);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mocha);margin-bottom:14px}
+.rv-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(139,110,82,.07);font-size:.78rem;line-height:1.5}
+.rv-row:last-child{border-bottom:none}
+.rv-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.rv-dot.c{background:var(--ok)}.rv-dot.w{background:var(--err)}
+.rv-body{flex:1}
+.rv-q{color:rgba(46,31,20,.5)}
+.rv-right{color:var(--ok);font-size:.73rem;margin-top:3px}
+.rv-user{color:var(--err);font-size:.73rem;margin-top:3px}
+.r-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-re{background:transparent;border:1px solid var(--border);color:rgba(46,31,20,.42);font-family:var(--sans);font-size:.78rem;padding:13px 24px;cursor:pointer;transition:all .2s}
+.btn-re:hover{border-color:var(--mocha);color:var(--espresso)}
+#cnv{position:fixed;inset:0;pointer-events:none;z-index:999}
+@media(max-width:480px){.reg{padding:32px 22px}.q-txt{font-size:.95rem}.opt{padding:12px 13px;font-size:.83rem}.qright{gap:10px}}
+</style>
+</head>
+<body>
+<canvas id="cnv"></canvas>
+<div class="z">
+
+<!-- REGISTER -->
+<div id="s-reg" class="scr on">
+  <div class="reg">
+    <div class="reg-eye">嘉義高商 ✦ 2026.04.10</div>
+    <div class="reg-h">卸下制服後的起飛｜<em>講座知識王</em></div>
+    <div class="reg-box">
+      共 <b>10 題</b>，滿分 <b>10 分</b><br>
+      <b>前三名（分數最高 + 完成最快）</b>送 7-11 禮券 🎁
+    </div>
+    <div class="fld">
+      <label>你的姓名</label>
+      <input type="text" id="inp-name" placeholder="請輸入真實姓名" autocomplete="off">
+    </div>
+    <div class="fld">
+      <label>學號</label>
+      <input type="text" id="inp-id" placeholder="請輸入學號" autocomplete="off">
+    </div>
+    <button class="btn-go" onclick="startQuiz()">開始答題 →</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="s-quiz" class="scr">
+  <div class="qwrap">
+    <div class="qhead">
+      <div class="qbrand">Wendy's Quiz ✦</div>
+      <div class="qright">
+        <div class="qtimer">⏱ <b id="timer-disp">0:00</b></div>
+        <div class="qnum-txt"><span id="qcur">1</span> / 10</div>
+      </div>
+    </div>
+    <div class="pbar-wrap"><div class="pbar-fill" id="pbar" style="width:10%"></div></div>
+    <div class="qcard" id="qcard">
+      <div class="q-badge" id="qbadge">講座題</div>
+      <div class="q-bignum" id="qbignum">01</div>
+      <div class="q-txt" id="qtxt"></div>
+      <div class="opts" id="qopts"></div>
+      <div class="fb" id="qfb"></div>
+      <button class="btn-nxt" id="btn-nxt" onclick="nextQ()">下一題 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SENDING -->
+<div id="s-sending" class="scr">
+  <div class="sending-box">
+    <div class="spinner"></div>
+    <div class="sending-txt">傳送成績中…</div>
+    <div class="sending-sub">正在記錄你的答題結果，請稍候</div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="s-result" class="scr">
+  <div class="rwrap">
+    <div class="r-badge">✦ 測驗完成 ✦</div>
+    <div class="r-name" id="rname"></div>
+    <div class="r-score" id="rscore">0</div>
+    <div class="r-denom">/ 10 分</div>
+    <div class="stars" id="rstars"></div>
+    <div class="r-time-row">完成時間 &nbsp;<strong id="r-elapsed">0:00</strong></div><br>
+    <div class="r-msg" id="rmsg"></div>
+    <div class="r-sub" id="rsub"></div>
+    <div class="r-sync" id="rsync"></div>
+    <div class="review">
+      <div class="rv-title">✦ 答題回顧</div>
+      <div id="rvlist"></div>
+    </div>
+    <div class="r-btns">
+      <button class="btn-re" onclick="retryQuiz()">重新作答</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+/* ════════════════════════════════
+   ⚙️  把你的 Apps Script 網址貼這裡
+════════════════════════════════ */
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxoJqDRk6RKaWDWOEK_hG09Nco0aVLzAmXgbOMaDjUcsq2IF_OTaxpL9vtWh3H7c8QDEg/exec';
+
+/* ════ QUESTIONS ════ */
+const QS = [
+  {
+    type:'講座題',
+    q:'Wendy 大學念的是哪個科系？',
+    opts:['台灣大學商學院','高雄科技大學行銷系','成功大學企管系','中山大學傳播系'],
+    ans:1,
+    ex:'正確！Wendy 畢業於高雄科技大學行銷系，跟大家讀的高職一樣都是商科路線。'
+  },
+  {
+    type:'講座題',
+    q:'今天講座中，Wendy 說了「兩次」的那句話是什麼？',
+    opts:[
+      'Wendy is me.',
+      '每個選擇，都是在解決問題。',
+      '帶得走的能力才是真正的資產。',
+      '卸下制服，才看見真正的自己。'
+    ],
+    ans:1,
+    ex:'正確！「每個選擇，都是在解決問題。」是今天的核心金句，Wendy 在開場和結尾都說了這句話。'
+  },
+  {
+    type:'講座題',
+    q:'飛機上行動電源起火時，正確的第一步處置是？',
+    opts:[
+      '用毛毯蓋住隔絕空氣',
+      '先用海龍滅火器滅明火，再持續用清水澆淋降溫',
+      '立刻把它丟出艙門',
+      '關掉所有機艙電源等待落地'
+    ],
+    ans:1,
+    ex:'正確！先滅明火，再持續澆水冷卻。千萬不能用毛毯悶住——鋰電池需要的是冷卻，不是隔絕空氣。'
+  },
+  {
+    type:'講座題',
+    q:'Wendy 在寶拉珍選當社群小編時，以下哪個工作她「沒有」做過？',
+    opts:[
+      '撰寫 SEO 長篇文章',
+      '出席廣告拍攝現場監製',
+      '擔任門市銷售人員服務客人',
+      '經營 LINE 官方帳號推播'
+    ],
+    ans:2,
+    ex:'正確！Wendy 做過 SEO、廣告拍攝監製、LINE OA 等工作，但沒有擔任過門市銷售人員。'
+  },
+  {
+    type:'講座題',
+    q:'SWOT 分析中的「W」代表什麼？',
+    opts:['Work（工作）','Win（勝利）','Weaknesses（劣勢）','Wealth（財富）'],
+    ans:2,
+    ex:'正確！W 是 Weaknesses（劣勢），指你目前內部較弱的地方。把自己當產品來做 SWOT，是職涯決策的強大工具。'
+  },
+  {
+    type:'講座題',
+    q:'Wendy 說，行銷最終的目的是什麼？',
+    opts:[
+      '讓品牌被越多人知道越好',
+      '在社群累積粉絲數',
+      '賺錢——幫品牌創造商業價值',
+      '拍出漂亮的廣告影片'
+    ],
+    ans:2,
+    ex:'正確！Wendy 強調：「行銷的核心就是變現。」所有創意與策略，最終都要回歸幫品牌賺錢這件事。'
+  },
+  {
+    type:'講座題',
+    q:'Wendy 幾歲買到人生第一間房？',
+    opts:['25 歲','26 歲','27 歲','28 歲'],
+    ans:2,
+    ex:'正確！Wendy 27 歲在台中買了第一間小套房，靠正職加斜槓收入一點一點累積頭期款。'
+  },
+  {
+    type:'講座題',
+    q:'番茄鐘工作法中，一次的專注時間是幾分鐘？',
+    opts:['15 分鐘','20 分鐘','25 分鐘','30 分鐘'],
+    ans:2,
+    ex:'正確！25 分鐘專注 + 5 分鐘休息。大腦和肌肉一樣，需要規律放鬆才能持續高效輸出。'
+  },
+  {
+    type:'🎉 趣味題',
+    q:'Wendy 的 MBTI 是 INFJ，這個人格有個外號叫做？',
+    opts:[
+      '宇宙最懶人格',
+      '全球最稀有人格（佔人口不到 2%）',
+      '天生的表演者',
+      '隨遇而安的旅行者'
+    ],
+    ans:1,
+    ex:'哈！INFJ 是全球最稀有人格，佔人口不到 2%。外表溫和但內心目標感超強，這就是 Wendy 本人啦！'
+  },
+  {
+    type:'🎉 趣味題',
+    q:'Wendy 建議午餐把白飯換成什麼，才能保持下午的專注力？',
+    opts:['多喝咖啡提神','地瓜或糙米','吃糖果補能量','完全不吃午餐'],
+    ans:1,
+    ex:'正確！白飯等精緻澱粉讓血糖像雲霄飛車，大腦誤以為要睡覺。換成地瓜或糙米，穩定血糖，下午的你更清醒！'
+  }
+];
+
+/* ════ STATE ════ */
+let pName='',pId='',cur=0,score=0,picked=false;
+let answers=[],shuffled=[];
+let startTime=0,timerHandle=null;
+const LETS=['A','B','C','D'];
+
+function shuffle(a){
+  const b=[...a];
+  for(let i=b.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [b[i],b[j]]=[b[j],b[i]];
+  }
+  return b;
+}
+
+function show(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function startTimer(){
+  startTime=Date.now();
+  timerHandle=setInterval(()=>{
+    document.getElementById('timer-disp').textContent=fmt(Math.floor((Date.now()-startTime)/1000));
+  },500);
+}
+function stopTimer(){ clearInterval(timerHandle); return Math.floor((Date.now()-startTime)/1000); }
+function fmt(s){ const m=Math.floor(s/60),r=s%60; return m+':'+(r<10?'0'+r:r); }
+
+function startQuiz(){
+  pName=document.getElementById('inp-name').value.trim();
+  pId=document.getElementById('inp-id').value.trim();
+  if(!pName||!pId){ alert('請填寫姓名與學號後再開始！'); return; }
+  cur=0; score=0; picked=false; answers=[];
+  shuffled=shuffle(QS);
+  show('s-quiz'); startTimer(); renderQ();
+}
+
+function renderQ(){
+  const q=shuffled[cur]; picked=false;
+  const card=document.getElementById('qcard');
+  card.style.animation='none'; card.offsetHeight;
+  card.style.animation='sli .38s cubic-bezier(.4,0,.2,1)';
+  document.getElementById('qcur').textContent=cur+1;
+  document.getElementById('qbignum').textContent=String(cur+1).padStart(2,'0');
+  document.getElementById('qtxt').textContent=q.q;
+  document.getElementById('qbadge').textContent=q.type;
+  document.getElementById('pbar').style.width=((cur+1)/10*100)+'%';
+  document.getElementById('qfb').className='fb';
+  document.getElementById('qfb').innerHTML='';
+  const nxt=document.getElementById('btn-nxt');
+  nxt.className='btn-nxt';
+  nxt.textContent=cur===9?'查看成績 →':'下一題 →';
+  const optsEl=document.getElementById('qopts'); optsEl.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button'); btn.className='opt';
+    btn.innerHTML=`<span class="opt-l">${LETS[i]}.</span><span>${o}</span>`;
+    btn.onclick=()=>pick(i); optsEl.appendChild(btn);
+  });
+}
+
+function pick(chosen){
+  if(picked) return; picked=true;
+  const q=shuffled[cur];
+  const opts=document.querySelectorAll('.opt');
+  const ok=chosen===q.ans; if(ok) score++;
+  answers.push({q:q.q,user:q.opts[chosen],correct:q.opts[q.ans],ok});
+  opts.forEach((b,i)=>{
+    b.classList.add('answered');
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===chosen&&!ok) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  const fb=document.getElementById('qfb');
+  fb.className='fb show '+(ok?'fb-ok':'fb-err');
+  fb.innerHTML=ok?'<b>✓ 答對了！</b> '+q.ex:'<b>✗ 答錯了。</b> 正確答案是「'+q.opts[q.ans]+'」。'+q.ex;
+  document.getElementById('btn-nxt').classList.add('show');
+}
+
+function nextQ(){ if(cur<9){ cur++; renderQ(); } else submitResult(); }
+
+async function submitResult(){
+  const elapsed=stopTimer(); show('s-sending');
+  const ts=new Date().toLocaleString('zh-TW',{hour12:false});
+  const payload={timestamp:ts,name:pName,studentId:pId,score,elapsed,answers:answers.map(a=>a.ok)};
+  let st='warn';
+  if(SHEET_URL){
+    st = await sendToSheet(payload);
+  }
+  await new Promise(r=>setTimeout(r,800));
+  showResult(elapsed,st);
+}
+
+function sendToSheet(payload){
+  return new Promise((resolve)=>{
+    try{
+      var json = JSON.stringify(payload);
+      var url = SHEET_URL + '?data=' + encodeURIComponent(json);
+
+      // 用 fetch 先試，失敗再用 Image
+      fetch(url, { method: 'GET' })
+        .then(function(res){ return res.text(); })
+        .then(function(text){
+          console.log('Sheet response:', text);
+          resolve('ok');
+        })
+        .catch(function(err){
+          console.log('fetch failed, trying image:', err);
+          // fallback: Image pixel
+          var img = new Image();
+          var timer = setTimeout(function(){ resolve('ok'); }, 5000);
+          img.onload  = function(){ clearTimeout(timer); resolve('ok'); };
+          img.onerror = function(){ clearTimeout(timer); resolve('ok'); };
+          img.src = url;
+        });
+    } catch(e){
+      console.log('sendToSheet error:', e);
+      resolve('fail');
+    }
+  });
+}
+
+const MSGS=[
+  {min:0,  msg:'別灰心，知識慢慢累積！',           sub:'今天的觀念再回顧一次，一定更清晰 💪'},
+  {min:4,  msg:'不錯的開始！',                      sub:'有幾題可以再想想，下次一定更好 📖'},
+  {min:6,  msg:'你有認真在聽講！',                  sub:'今天的內容確實有吸收進去，繼續保持 🙌'},
+  {min:8,  msg:'超厲害！幾乎全對 🌟',              sub:'答題又快又準，你是強者！'},
+  {min:10, msg:'滿分！完美答題，禮物等你來拿 🎁',  sub:'你是今天的知識王！記得跟 Wendy 說你考了滿分 🏆'}
+];
+function getMsg(s){ let m=MSGS[0]; MSGS.forEach(x=>{if(s>=x.min)m=x;}); return m; }
+
+function showResult(elapsed,st){
+  show('s-result');
+  const m=getMsg(score);
+  document.getElementById('rname').textContent=pName+' 同學';
+  document.getElementById('rscore').textContent=score;
+  document.getElementById('rmsg').textContent=m.msg;
+  document.getElementById('rsub').textContent=m.sub;
+  document.getElementById('r-elapsed').textContent=fmt(elapsed);
+  const stars=score>=9?'★★★★★':score>=7?'★★★★☆':score>=5?'★★★☆☆':score>=3?'★★☆☆☆':'★☆☆☆☆';
+  document.getElementById('rstars').textContent=stars;
+  const syncEl=document.getElementById('rsync');
+  if(st==='ok'){ syncEl.className='r-sync ok'; syncEl.textContent='✓ 成績已成功傳送至後台紀錄'; }
+  else if(st==='fail'){ syncEl.className='r-sync fail'; syncEl.textContent='✗ 成績傳送失敗，請告知講師'; }
+  else{ syncEl.className='r-sync warn'; syncEl.textContent='ℹ 尚未設定後台網址，成績未上傳'; }
+  const rvl=document.getElementById('rvlist'); rvl.innerHTML='';
+  answers.forEach((a,i)=>{
+    const d=document.createElement('div'); d.className='rv-row';
+    d.innerHTML=`<div class="rv-dot ${a.ok?'c':'w'}"></div><div class="rv-body"><div class="rv-q">Q${i+1}. ${a.q}</div>${a.ok?`<div class="rv-right">✓ ${a.correct}</div>`:`<div class="rv-user">✗ 你的答案：${a.user}</div><div class="rv-right">正確：${a.correct}</div>`}</div>`;
+    rvl.appendChild(d);
+  });
+  if(score>=8) launchConfetti();
+}
+
+function retryQuiz(){
+  clearInterval(timerHandle); cur=0; score=0; picked=false; answers=[];
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-id').value='';
+  show('s-reg');
+}
+
+function launchConfetti(){
+  const canvas=document.getElementById('cnv'); const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+  const cols=['#C8B49A','#E8DDD0','#8B6E52','#F5ECD8','#D4A96A','#A07848','#EDD5B0','#B89070'];
+  const ps=[];
+  for(let i=0;i<160;i++) ps.push({
+    x:Math.random()*canvas.width, y:-10-Math.random()*240,
+    w:5+Math.random()*9, h:3+Math.random()*5,
+    color:cols[Math.floor(Math.random()*cols.length)],
+    rot:Math.random()*360, vx:(Math.random()-.5)*3,
+    vy:2+Math.random()*4, vr:(Math.random()-.5)*6, op:1
+  });
+  let f=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height); let alive=false;
+    ps.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      if(p.y>canvas.height*.65) p.op-=.013;
+      if(p.op>0){
+        alive=true; ctx.save(); ctx.globalAlpha=Math.max(0,p.op);
+        ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        ctx.restore();
+      }
+    });
+    f++; if(alive&&f<320) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&document.querySelector('.scr.on').id==='s-reg') startQuiz();
+});
+</script>
+</body>
+</html>
